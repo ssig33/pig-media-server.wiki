@@ -2,6 +2,10 @@
 
 ## スタートガイド
 
+ここではgithubからcloneして動かす前提でセットアップ方法を記載します。gemで動かす場合はREADME.mdを参照してください（動かすのは楽だけど中身がかなり古いです）。
+
+事前にruby（1.9.3以上）をインストールしておいてください。
+
 適当なディレクトリでgit cloneし、できたディレクトリに移動します
 ```
 $ git clone https://github.com/ssig33/pig-media-server.git
@@ -10,9 +14,9 @@ $ cd pig-media-server
 初期設定します
 ```
 $ export EDITOR=vi
-$ pig-media-server setup
+$ bundle exec pig-media-server setup
 ```
-viの編集画面が立ち上がってくるのでyaml形式でconfigを書きます（後述）。
+viの編集画面が立ち上がってくるのでyaml形式でconfigを書きます（後述）。うまく動かない場合は ~/.pit/default.yaml を直接編集してください。
 
 書き終わったら、保存してviを閉じサーバを起動します。この例ではポート番号が10010になります。
 ```
@@ -29,7 +33,7 @@ $ bundle exec pig-media-server server 10010
 
 user_data_pathに何かしらのコンテンツファイルを置き、下記コマンドにてクロールします。
 ```
-$ pig-media-server crawl
+$ bundle exec pig-media-server crawl
 ```
 クロールは、当然ながらサーバ起動中でも実行可能です。定期的に実行するようにすると良いでしょう。
 
